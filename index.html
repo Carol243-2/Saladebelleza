@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salón Carol Rodríguez & Compañía</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream:    #FAF6F1;
+      --blush:    #E8C4B2;
+      --rose:     #C47E6A;
+      --deep:     #2C1A14;
+      --gold:     #B8965A;
+      --muted:    #8A7068;
+      --white:    #FFFFFF;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: transparent;
+      transition: background .4s, box-shadow .4s;
+      padding: 1.2rem 0;
+    }
+    .navbar.scrolled {
+      background: rgba(250,246,241,.97) !important;
+      box-shadow: 0 2px 24px rgba(44,26,20,.08);
+    }
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--deep) !important;
+      letter-spacing: .03em;
+    }
+    .navbar-brand span { color: var(--rose); }
+    .nav-link {
+      font-family: 'Jost', sans-serif;
+      font-weight: 400;
+      font-size: .85rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--deep) !important;
+      padding: .5rem 1rem !important;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 1rem; right: 1rem;
+      height: 1px;
+      background: var(--rose);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--blush) 0%, transparent 70%);
+      opacity: .45;
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -120px; right: -100px; }
+    .hero-bg-circle.c2 { width: 350px; height: 350px; bottom: 40px; left: -80px; }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--deep);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 420px;
+    }
+    .btn-primary-custom {
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      padding: .85rem 2.2rem;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 0;
+      transition: background .3s, transform .2s;
+    }
+    .btn-primary-custom:hover { background: var(--deep); transform: translateY(-2px); }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--deep);
+      border: 1px solid var(--deep);
+      padding: .85rem 2.2rem;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 0;
+      transition: all .3s;
+    }
+    .btn-outline-custom:hover { background: var(--deep); color: var(--white); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-frame {
+      width: 340px;
+      height: 440px;
+      border: 1px solid var(--blush);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #f3e8e1 0%, #e8d3c8 100%);
+    }
+    .hero-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -30px;
+      background: var(--white);
+      border: 1px solid var(--blush);
+      padding: 1rem 1.4rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .95rem;
+    }
+    .hero-badge .num { font-size: 2.2rem; color: var(--rose); line-height: 1; }
+    .hero-badge .txt { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .hero-accent-line {
+      position: absolute;
+      top: 30px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--blush);
+      border-radius: 50%;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 0; }
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+    }
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--deep);
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+    .divider-line {
+      width: 50px;
+      height: 1px;
+      background: var(--rose);
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    /* ── ABOUT ── */
+    #nosotros { background: var(--white); }
+    .about-card {
+      background: var(--cream);
+      padding: 2rem;
+      border-left: 3px solid var(--rose);
+    }
+    .about-card h5 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
+    .about-icon {
+      width: 48px; height: 48px;
+      background: var(--blush);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--rose);
+      margin-bottom: 1rem;
+    }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--cream); }
+    .service-item {
+      padding: 2rem 1.5rem;
+      background: var(--white);
+      border: 1px solid #edddd5;
+      transition: transform .3s, box-shadow .3s;
+      height: 100%;
+    }
+    .service-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(44,26,20,.08);
+    }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--rose);
+      margin-bottom: 1.2rem;
+    }
+    .service-item h5 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; }
+    .service-item p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+
+    /* ── MISIÓN / VISIÓN ── */
+    #mision { background: var(--deep); color: var(--cream); overflow: hidden; position: relative; }
+    #mision::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c47e6a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .mv-card {
+      padding: 3rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(232,196,178,.2);
+      height: 100%;
+    }
+    .mv-card .label {
+      font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--blush);
+    }
+    .mv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--white); margin: .5rem 0 1rem; }
+    .mv-card p { color: rgba(250,246,241,.7); font-size: .92rem; line-height: 1.8; }
+
+    /* ── GALERÍA ── */
+    #galeria { background: var(--white); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      background: var(--cream);
+      position: relative;
+    }
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item svg { width: 100%; height: 100%; display: block; }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: var(--rose);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      letter-spacing: .1em;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: .85; }
+
+    /* ── EQUIPO ── */
+    #equipo { background: var(--cream); }
+    .team-card {
+      text-align: center;
+    }
+    .team-avatar {
+      width: 140px; height: 140px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      border: 3px solid var(--blush);
+      overflow: hidden;
+      background: linear-gradient(145deg, #f0ddd4, #e0c9bc);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-avatar svg { width: 100%; height: 100%; }
+    .team-card h5 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; }
+    .team-card small { color: var(--rose); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* ── VALORES ── */
+    #valores { background: var(--blush); }
+    .valor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .7rem 1.4rem;
+      background: var(--white);
+      border-radius: 50px;
+      font-size: .85rem;
+      color: var(--deep);
+      margin: .3rem;
+    }
+    .valor-pill i { color: var(--rose); }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--white); }
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid #edddd5;
+    }
+    .contact-info-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: var(--cream);
+      border: 1px solid var(--blush);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rose); font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-info-item h6 { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+    .contact-info-item p { font-size: .92rem; color: var(--deep); margin: 0; }
+    .form-control, .form-select {
+      border: 1px solid #ddd;
+      border-radius: 0;
+      padding: .75rem 1rem;
+      font-size: .9rem;
+      background: var(--cream);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(196,126,106,.15);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      color: rgba(250,246,241,.65);
+      padding: 3rem 0 1.5rem;
+    }
+    footer .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--white); }
+    footer .brand span { color: var(--rose); }
+    footer a { color: rgba(250,246,241,.55); text-decoration: none; font-size: .85rem; }
+    footer a:hover { color: var(--blush); }
+    .social-icon {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(232,196,178,.3);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--blush);
+      font-size: 1rem;
+      transition: background .3s, color .3s;
+      margin-right: .4rem;
+    }
+    .social-icon:hover { background: var(--rose); border-color: var(--rose); color: var(--white); }
+    .footer-divider { border-color: rgba(250,246,241,.1); margin: 2rem 0 1rem; }
+
+    /* ── FADE IN ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── BACK TO TOP ── */
+    #backTop {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      display: none;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(196,126,106,.35);
+      transition: background .3s;
+    }
+    #backTop:hover { background: var(--deep); }
+
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .gallery-item.tall { grid-row: span 1; }
+      .hero-visual { height: 300px; margin-top: 2rem; }
+      .hero-frame { width: 220px; height: 290px; }
+    }
+  </style>
+  <script>
+  window.addEventListener('mouseover', initLandbot, { once: true });
+  window.addEventListener('touchstart', initLandbot, { once: true });
+  var myLandbot;
+  function initLandbot() {
+    if (!myLandbot) {
+      var s = document.createElement('script');
+      s.type = "module"
+      s.async = true;
+      s.addEventListener('load', function() {
+        var myLandbot = new Landbot.Livechat({
+          configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3396606-HU35Z7UWXS5S1W49/index.json',
+        });
+      });
+      s.src = 'https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs';
+      var x = document.getElementsByTagName('script')[0];
+      x.parentNode.insertBefore(s, x);
+    }
+  }
+</script>
+</head>
+<body>
+
+<!-- ════════════════════════════════ NAVBAR ════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">Carol<span>.</span> Rodríguez</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mision">Misión</a></li>
+        <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item ms-2">
+          <a class="btn btn-primary-custom" href="#contacto" style="padding:.55rem 1.4rem;font-size:.75rem;">Reservar</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6 fade-up">
+        <p class="hero-eyebrow mb-3">San Juan Nepomuceno · Bolívar · Colombia</p>
+        <h1 class="hero-title mb-4">El arte de<br><em>realzar</em><br>tu belleza</h1>
+        <p class="hero-sub mb-5">Bienvenida a un espacio donde cada servicio es una experiencia personalizada. Más de 12 años transformando looks y elevando la autoestima de nuestra comunidad.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#servicios" class="btn-primary-custom">Ver servicios</a>
+          <a href="#contacto" class="btn-outline-custom">Reservar cita</a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-flex justify-content-center">
+        <div class="hero-visual fade-up" style="transition-delay:.2s">
+          <div class="hero-frame">
+            <!-- Minimalist illustration: woman silhouette + salon elements -->
+            <svg viewBox="0 0 340 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7ede6"/>
+                  <stop offset="100%" stop-color="#eacfc3"/>
+                </linearGradient>
+                <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d4956e"/>
+                  <stop offset="100%" stop-color="#c47e6a"/>
+                </linearGradient>
+                <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3a1a0a"/>
+                  <stop offset="100%" stop-color="#5c2d1a"/>
+                </linearGradient>
+              </defs>
+              <rect width="340" height="440" fill="url(#bg)"/>
+              <!-- decorative circles -->
+              <circle cx="280" cy="60" r="50" fill="none" stroke="#e8c4b2" stroke-width="1"/>
+              <circle cx="280" cy="60" r="35" fill="none" stroke="#e8c4b2" stroke-width=".5"/>
+              <circle cx="60" cy="380" r="40" fill="none" stroke="#e8c4b2" stroke-width="1"/>
+              <!-- mirror frame -->
+              <ellipse cx="170" cy="145" rx="68" ry="82" fill="none" stroke="#c47e6a" stroke-width="2"/>
+              <ellipse cx="170" cy="145" rx="62" ry="76" fill="rgba(255,255,255,0.5)" stroke="#c47e6a" stroke-width=".5"/>
+              <!-- head -->
+              <ellipse cx="170" cy="118" rx="32" ry="36" fill="url(#skin)"/>
+              <!-- hair -->
+              <path d="M138,110 Q140,74 170,72 Q200,74 202,110 Q195,90 170,88 Q145,90 138,110 Z" fill="url(#hair)"/>
+              <path d="M138,110 Q130,125 132,140 Q136,118 138,110 Z" fill="url(#hair)"/>
+              <path d="M202,110 Q210,125 208,140 Q204,118 202,110 Z" fill="url(#hair)"/>
+              <!-- neck -->
+              <rect x="161" y="152" width="18" height="24" rx="6" fill="url(#skin)"/>
+              <!-- shoulders / top -->
+              <path d="M120,176 Q145,168 161,176 L161,240 L120,240 Z" fill="#c47e6a"/>
+              <path d="M220,176 Q195,168 179,176 L179,240 L220,240 Z" fill="#c47e6a"/>
+              <path d="M113,240 Q135,200 165,196 Q175,196 175,196 Q205,200 227,240 Z" fill="#c47e6a"/>
+              <!-- face detail: lips -->
+              <path d="M161,138 Q170,143 179,138 Q175,144 170,145 Q165,144 161,138 Z" fill="#a85f4a"/>
+              <!-- eyes -->
+              <ellipse cx="158" cy="122" rx="5" ry="3.5" fill="#3a1a0a"/>
+              <ellipse cx="182" cy="122" rx="5" ry="3.5" fill="#3a1a0a"/>
+              <!-- mirror handle -->
+              <rect x="166" y="227" width="8" height="32" rx="3" fill="#c47e6a"/>
+              <!-- scissors decoration -->
+              <g transform="translate(50,200) rotate(-20)">
+                <line x1="0" y1="0" x2="40" y2="40" stroke="#c47e6a" stroke-width="2" stroke-linecap="round"/>
+                <line x1="10" y1="0" x2="50" y2="40" stroke="#c47e6a" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="6" fill="none" stroke="#c47e6a" stroke-width="1.5"/>
+                <circle cx="10" cy="0" r="6" fill="none" stroke="#c47e6a" stroke-width="1.5"/>
+              </g>
+              <!-- comb decoration -->
+              <g transform="translate(245,280)">
+                <rect x="0" y="0" width="30" height="6" rx="2" fill="#c47e6a" opacity=".6"/>
+                <rect x="2" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+                <rect x="7" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+                <rect x="12" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+                <rect x="17" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+                <rect x="22" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+                <rect x="27" y="6" width="3" height="14" rx="1" fill="#c47e6a" opacity=".6"/>
+              </g>
+              <!-- flowers -->
+              <g transform="translate(45,310)">
+                <circle cx="15" cy="15" r="6" fill="#e8c4b2" opacity=".8"/>
+                <circle cx="15" cy="5" r="5" fill="#e8c4b2" opacity=".6"/>
+                <circle cx="15" cy="25" r="5" fill="#e8c4b2" opacity=".6"/>
+                <circle cx="5" cy="15" r="5" fill="#e8c4b2" opacity=".6"/>
+                <circle cx="25" cy="15" r="5" fill="#e8c4b2" opacity=".6"/>
+                <circle cx="15" cy="15" r="4" fill="#c47e6a" opacity=".9"/>
+              </g>
+              <!-- tagline -->
+              <text x="170" y="400" text-anchor="middle" font-family="serif" font-size="13" fill="#8a7068" letter-spacing="3">BELLEZA · ESTILO · ELEGANCIA</text>
+            </svg>
+          </div>
+          <div class="hero-badge">
+            <div class="num">+12</div>
+            <div class="txt">años de<br>experiencia</div>
+          </div>
+          <div class="hero-accent-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ NOSOTROS ════════════════════════════════ -->
+<section id="nosotros">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5 fade-up">
+        <p class="section-label">Quiénes somos</p>
+        <h2 class="section-title">Un salón con <em>alma</em> y propósito</h2>
+        <div class="divider-line"></div>
+        <p class="text-muted lh-lg mb-4">
+          El Salón Carol Rodríguez & Compañía nació en el corazón de San Juan Nepomuceno, Bolívar, con la visión de brindar servicios de belleza de alta calidad que reflejen la calidez y el espíritu de nuestra gente.
+        </p>
+        <p class="text-muted lh-lg">
+          Somos un equipo de profesionales apasionados por el arte del cuidado personal, comprometidos con el bienestar de cada cliente que cruza nuestra puerta. Creemos que sentirte bien por fuera transforma cómo te sientes por dentro.
+        </p>
+        <a href="#contacto" class="btn-primary-custom d-inline-block mt-4">Agenda tu cita</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-6 fade-up" style="transition-delay:.1s">
+            <div class="about-card">
+              <div class="about-icon"><i class="bi bi-award"></i></div>
+              <h5>Propósito</h5>
+              <p class="text-muted small lh-lg">Ser el espacio de confianza donde cada mujer y hombre encuentren su mejor versión a través de servicios especializados y un trato cálido.</p>
+            </div>
+          </div>
+          <div class="col-6 fade-up" style="transition-delay:.2s">
+            <div class="about-card" style="border-color: var(--gold)">
+              <div class="about-icon" style="background:#fdf2e0"><i class="bi bi-people"></i></div>
+              <h5>Comunidad</h5>
+              <p class="text-muted small lh-lg">Orgullosos de ser parte del tejido social de San Juan Nepomuceno, apoyando el bienestar y la autoestima de nuestra comunidad local.</p>
+            </div>
+          </div>
+          <div class="col-6 fade-up" style="transition-delay:.3s">
+            <div class="about-card" style="border-color: #9bc4a0">
+              <div class="about-icon" style="background:#edf6ee"><i class="bi bi-leaf"></i></div>
+              <h5>Cuidado Natural</h5>
+              <p class="text-muted small lh-lg">Utilizamos productos de alta calidad con fórmulas que respetan el cabello y la piel, priorizando la salud capilar a largo plazo.</p>
+            </div>
+          </div>
+          <div class="col-6 fade-up" style="transition-delay:.4s">
+            <div class="about-card" style="border-color: #b8965a">
+              <div class="about-icon" style="background:#fdf7ed"><i class="bi bi-stars"></i></div>
+              <h5>Excelencia</h5>
+              <p class="text-muted small lh-lg">Nos actualizamos constantemente en las últimas tendencias mundiales para ofrecerte técnicas modernas con el sello de calidad que nos caracteriza.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ SERVICIOS ════════════════════════════════ -->
+<section id="servicios">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros <em>Servicios</em></h2>
+      <div class="divider-line mx-auto"></div>
+      <p class="text-muted mx-auto" style="max-width:500px">Cada servicio está diseñado para realzar tu belleza natural con técnicas modernas y productos de primera calidad.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Servicio 1 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.05s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-scissors"></i></div>
+          <h5>Corte & Diseño</h5>
+          <p>Cortes personalizados adaptados a tu tipo de rostro y estilo de vida. Desde clásicos atemporales hasta tendencias vanguardistas.</p>
+          <div class="service-price mt-auto">Desde $15.000</div>
+        </div>
+      </div>
+      <!-- Servicio 2 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.1s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-droplet-half"></i></div>
+          <h5>Coloración & Mechas</h5>
+          <p>Técnicas profesionales de color: balayage, mechas, tintes, degradados y decoloración con productos de última generación que cuidan tu cabello.</p>
+          <div class="service-price mt-auto">Desde $45.000</div>
+        </div>
+      </div>
+      <!-- Servicio 3 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.15s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-wind"></i></div>
+          <h5>Alisado & Keratina</h5>
+          <p>Tratamientos de alisado progresivo y keratina brasileña para un cabello liso, brillante y sin frizz con resultados duraderos.</p>
+          <div class="service-price mt-auto">Desde $80.000</div>
+        </div>
+      </div>
+      <!-- Servicio 4 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.2s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-brush"></i></div>
+          <h5>Maquillaje Profesional</h5>
+          <p>Maquillaje para toda ocasión: social, de novia, artístico o de día. Resaltamos tu belleza natural con técnicas de alta costura.</p>
+          <div class="service-price mt-auto">Desde $60.000</div>
+        </div>
+      </div>
+      <!-- Servicio 5 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.25s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-hand-index-thumb"></i></div>
+          <h5>Manicure & Pedicure</h5>
+          <p>Cuidado completo de manos y pies: uñas acrílicas, gel, decoraciones nail art y tratamientos hidratantes que miman tu piel.</p>
+          <div class="service-price mt-auto">Desde $20.000</div>
+        </div>
+      </div>
+      <!-- Servicio 6 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.3s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-flower1"></i></div>
+          <h5>Tratamientos Capilares</h5>
+          <p>Rituales de nutrición profunda, hidratación intensiva y reconstrucción capilar para devolver la vida y el brillo a tu cabello.</p>
+          <div class="service-price mt-auto">Desde $35.000</div>
+        </div>
+      </div>
+      <!-- Servicio 7 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.35s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-person-hearts"></i></div>
+          <h5>Peinados & Recogidos</h5>
+          <p>Peinados para novias, quinceañeras, eventos sociales y uso diario. Creamos estilos únicos que expresan tu personalidad.</p>
+          <div class="service-price mt-auto">Desde $30.000</div>
+        </div>
+      </div>
+      <!-- Servicio 8 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.4s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-eye"></i></div>
+          <h5>Cejas & Pestañas</h5>
+          <p>Diseño y depilación de cejas, laminado, tinte, extensiones de pestañas y lifting para una mirada expresiva y definida.</p>
+          <div class="service-price mt-auto">Desde $18.000</div>
+        </div>
+      </div>
+      <!-- Servicio 9 -->
+      <div class="col-lg-4 col-md-6 fade-up" style="transition-delay:.45s">
+        <div class="service-item">
+          <div class="service-icon"><i class="bi bi-gem"></i></div>
+          <h5>Paquete Novia</h5>
+          <p>Un día especial merece una experiencia completa. Incluye maquillaje profesional, peinado, manicure y tratamiento capilar.</p>
+          <div class="service-price mt-auto">Desde $280.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ MISIÓN / VISIÓN ════════════════════════════════ -->
+<section id="mision">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6 fade-up">
+        <div class="mv-card">
+          <span class="label">Nuestra Misión</span>
+          <h3>¿Por qué hacemos lo que hacemos?</h3>
+          <p>En el Salón Carol Rodríguez & Compañía nuestra misión es brindar servicios de belleza y cuidado personal de excelencia, en un ambiente cálido y profesional, que contribuya al bienestar emocional y físico de cada cliente. Nos comprometemos a usar técnicas actualizadas y productos de calidad, con un trato personalizado que haga sentir a cada persona única y especial, fortaleciendo así la autoestima y la confianza de quienes nos visitan.</p>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up" style="transition-delay:.15s">
+        <div class="mv-card">
+          <span class="label">Nuestra Visión</span>
+          <h3>¿Hacia dónde vamos?</h3>
+          <p>Para el año 2030, ser el salón de belleza líder y más reconocido del municipio de San Juan Nepomuceno y la región de los Montes de María, distinguiéndonos por la calidad de nuestros servicios, la formación continua de nuestro equipo y nuestra responsabilidad social con la comunidad. Aspiramos a expandir nuestra oferta formativa para capacitar a nuevos talentos en el arte de la estética y la cosmetología.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Stats bar -->
+    <div class="row g-0 mt-4 fade-up" style="transition-delay:.3s">
+      <div class="col-12">
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,196,178,.2);padding:2rem">
+          <div class="row text-center gy-4">
+            <div class="col-6 col-md-3">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--blush);line-height:1">+12</div>
+              <div style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,246,241,.5);margin-top:.3rem">Años activos</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--blush);line-height:1">+3.000</div>
+              <div style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,246,241,.5);margin-top:.3rem">Clientes felices</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--blush);line-height:1">9</div>
+              <div style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,246,241,.5);margin-top:.3rem">Servicios especializados</div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--blush);line-height:1">100%</div>
+              <div style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(250,246,241,.5);margin-top:.3rem">Satisfacción garantizada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ GALERÍA ════════════════════════════════ -->
+<section id="galeria">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Nuestro trabajo</p>
+      <h2 class="section-title">Galería de <em>Inspiración</em></h2>
+      <div class="divider-line mx-auto"></div>
+    </div>
+    <div class="gallery-grid fade-up">
+      <!-- Item 1 (tall) -->
+      <div class="gallery-item tall" style="min-height:300px">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="height:100%;min-height:300px">
+          <rect width="300" height="400" fill="#f0ddd4"/>
+          <circle cx="150" cy="140" r="70" fill="none" stroke="#c47e6a" stroke-width="1.5"/>
+          <!-- stylized face -->
+          <ellipse cx="150" cy="128" rx="28" ry="34" fill="#d4956e"/>
+          <path d="M122,118 Q124,90 150,88 Q176,90 178,118 Q170,100 150,98 Q130,100 122,118Z" fill="#3a1a0a"/>
+          <path d="M122,118 Q115,130 117,143" stroke="#3a1a0a" stroke-width="3" fill="none"/>
+          <path d="M178,118 Q185,130 183,143" stroke="#3a1a0a" stroke-width="3" fill="none"/>
+          <ellipse cx="140" cy="120" rx="4" ry="3" fill="#2c1a14"/>
+          <ellipse cx="160" cy="120" rx="4" ry="3" fill="#2c1a14"/>
+          <path d="M141,138 Q150,143 159,138 Q156,144 150,145 Q144,144 141,138Z" fill="#a85f4a"/>
+          <!-- long wavy hair lines -->
+          <path d="M122,118 Q80,160 90,220 Q100,270 110,310" stroke="#3a1a0a" stroke-width="2.5" fill="none" opacity=".7"/>
+          <path d="M178,118 Q220,160 210,220 Q200,270 190,310" stroke="#3a1a0a" stroke-width="2.5" fill="none" opacity=".7"/>
+          <path d="M130,162 Q100,200 108,260" stroke="#5c2d1a" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M170,162 Q200,200 192,260" stroke="#5c2d1a" stroke-width="1.5" fill="none" opacity=".5"/>
+          <text x="150" y="380" text-anchor="middle" font-family="serif" font-size="11" fill="#8a7068" letter-spacing="3">CABELLO</text>
+        </svg>
+        <div class="gallery-overlay">Coloración</div>
+      </div>
+      <!-- Item 2 -->
+      <div class="gallery-item" style="min-height:144px">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#f5ebe4"/>
+          <circle cx="150" cy="100" r="60" fill="none" stroke="#b8965a" stroke-width="1"/>
+          <circle cx="150" cy="100" r="40" fill="none" stroke="#b8965a" stroke-width=".5"/>
+          <!-- manicure hands -->
+          <g transform="translate(90,80)">
+            <rect x="10" y="20" width="14" height="40" rx="5" fill="#d4956e"/>
+            <rect x="4" y="15" width="12" height="38" rx="5" fill="#d4956e"/>
+            <rect x="-3" y="18" width="11" height="35" rx="5" fill="#d4956e"/>
+            <rect x="24" y="20" width="12" height="36" rx="5" fill="#d4956e"/>
+            <rect x="36" y="25" width="10" height="28" rx="5" fill="#d4956e"/>
+            <!-- nails -->
+            <rect x="4" y="13" width="12" height="10" rx="4" fill="#c47e6a"/>
+            <rect x="-3" y="16" width="11" height="9" rx="3.5" fill="#c47e6a"/>
+            <rect x="10" y="18" width="14" height="10" rx="4" fill="#c47e6a"/>
+            <rect x="24" y="18" width="12" height="10" rx="4" fill="#c47e6a"/>
+            <rect x="36" y="23" width="10" height="9" rx="3.5" fill="#c47e6a"/>
+          </g>
+          <text x="150" y="185" text-anchor="middle" font-family="serif" font-size="10" fill="#8a7068" letter-spacing="3">MANICURE</text>
+        </svg>
+        <div class="gallery-overlay">Manicure</div>
+      </div>
+      <!-- Item 3 -->
+      <div class="gallery-item" style="min-height:144px">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#eee0d8"/>
+          <!-- eye closeup -->
+          <ellipse cx="150" cy="90" rx="80" ry="40" fill="#d4956e"/>
+          <ellipse cx="150" cy="86" rx="60" ry="30" fill="#fff"/>
+          <circle cx="150" cy="88" r="22" fill="#3a1a0a"/>
+          <circle cx="150" cy="88" r="14" fill="#1a0a04"/>
+          <circle cx="158" cy="82" r="5" fill="white" opacity=".7"/>
+          <!-- lashes top -->
+          <line x1="100" y1="60" x2="93" y2="48" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="112" y1="56" x2="107" y2="43" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="125" y1="54" x2="123" y2="40" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="138" y1="53" x2="137" y2="39" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="150" y1="53" x2="150" y2="39" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="162" y1="53" x2="163" y2="39" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="175" y1="54" x2="177" y2="40" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="188" y1="56" x2="192" y2="43" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <line x1="200" y1="60" x2="207" y2="48" stroke="#1a0a04" stroke-width="2" stroke-linecap="round"/>
+          <!-- eyebrow -->
+          <path d="M95,48 Q150,35 205,48" stroke="#3a1a0a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <text x="150" y="175" text-anchor="middle" font-family="serif" font-size="10" fill="#8a7068" letter-spacing="3">CEJAS & PESTAÑAS</text>
+        </svg>
+        <div class="gallery-overlay">Cejas & Pestañas</div>
+      </div>
+      <!-- Item 4 -->
+      <div class="gallery-item" style="min-height:144px">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#f7f0ea"/>
+          <!-- scissors large decorative -->
+          <g transform="translate(75,30) rotate(10,75,70)">
+            <path d="M0,140 L100,0" stroke="#c47e6a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M20,140 L120,0" stroke="#c47e6a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="10" cy="135" r="14" fill="none" stroke="#c47e6a" stroke-width="2.5"/>
+            <circle cx="30" cy="135" r="14" fill="none" stroke="#c47e6a" stroke-width="2.5"/>
+            <circle cx="10" cy="135" r="7" fill="#e8c4b2"/>
+            <circle cx="30" cy="135" r="7" fill="#e8c4b2"/>
+          </g>
+          <!-- hair strands -->
+          <path d="M30,10 Q80,60 70,130" stroke="#3a1a0a" stroke-width="2" fill="none" opacity=".3"/>
+          <path d="M50,5 Q90,55 85,125" stroke="#3a1a0a" stroke-width="1.5" fill="none" opacity=".25"/>
+          <path d="M250,15 Q220,65 230,135" stroke="#3a1a0a" stroke-width="2" fill="none" opacity=".3"/>
+          <text x="150" y="185" text-anchor="middle" font-family="serif" font-size="10" fill="#8a7068" letter-spacing="3">CORTE & DISEÑO</text>
+        </svg>
+        <div class="gallery-overlay">Corte</div>
+      </div>
+      <!-- Item 5 (tall) -->
+      <div class="gallery-item tall" style="min-height:300px">
+        <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" style="height:100%;min-height:300px">
+          <rect width="300" height="400" fill="#ede0d7"/>
+          <!-- bridal up-do illustration -->
+          <ellipse cx="150" cy="170" rx="35" ry="42" fill="#d4956e"/>
+          <!-- updo hair -->
+          <ellipse cx="150" cy="138" rx="42" ry="28" fill="#3a1a0a"/>
+          <circle cx="150" cy="120" r="28" fill="#3a1a0a"/>
+          <ellipse cx="150" cy="110" rx="22" ry="16" fill="#5c2d1a"/>
+          <!-- bun top -->
+          <circle cx="150" cy="103" r="20" fill="#3a1a0a"/>
+          <circle cx="150" cy="98" r="14" fill="#5c2d1a"/>
+          <!-- flower accessory -->
+          <circle cx="167" cy="98" r="7" fill="#e8c4b2"/>
+          <circle cx="167" cy="88" r="6" fill="#e8c4b2"/>
+          <circle cx="177" cy="95" r="6" fill="#e8c4b2"/>
+          <circle cx="175" cy="105" r="6" fill="#e8c4b2"/>
+          <circle cx="165" cy="108" r="6" fill="#e8c4b2"/>
+          <circle cx="167" cy="98" r="5" fill="#c47e6a"/>
+          <!-- neck -->
+          <rect x="141" y="210" width="18" height="22" rx="5" fill="#d4956e"/>
+          <!-- dress -->
+          <path d="M100,232 Q130,222 141,232 L135,340 L100,340 Z" fill="white" stroke="#e0d0c8" stroke-width="1"/>
+          <path d="M200,232 Q170,222 159,232 L165,340 L200,340 Z" fill="white" stroke="#e0d0c8" stroke-width="1"/>
+          <path d="M94,340 Q120,295 148,290 Q152,290 152,290 Q180,295 206,340 Z" fill="white"/>
+          <!-- lace detail -->
+          <path d="M100,235 Q150,252 200,235" stroke="#e8c4b2" stroke-width="1.5" fill="none"/>
+          <path d="M102,245 Q150,260 198,245" stroke="#e8c4b2" stroke-width="1" fill="none" opacity=".6"/>
+          <!-- face -->
+          <ellipse cx="141" cy="183" rx="4" ry="3" fill="#2c1a14"/>
+          <ellipse cx="159" cy="183" rx="4" ry="3" fill="#2c1a14"/>
+          <path d="M142,198 Q150,203 158,198 Q155,204 150,205 Q145,204 142,198Z" fill="#a85f4a"/>
+          <text x="150" y="385" text-anchor="middle" font-family="serif" font-size="11" fill="#8a7068" letter-spacing="3">NOVIA</text>
+        </svg>
+        <div class="gallery-overlay">Peinado Novia</div>
+      </div>
+      <!-- Item 6 -->
+      <div class="gallery-item" style="min-height:144px">
+        <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#f3e8e1"/>
+          <!-- makeup palette -->
+          <ellipse cx="150" cy="95" rx="90" ry="65" fill="white" stroke="#e8c4b2" stroke-width="1.5"/>
+          <!-- color circles -->
+          <circle cx="100" cy="80" r="18" fill="#c47e6a"/>
+          <circle cx="140" cy="70" r="18" fill="#e8c4b2"/>
+          <circle cx="180" cy="78" r="18" fill="#b8965a"/>
+          <circle cx="115" cy="112" r="16" fill="#a85f4a"/>
+          <circle cx="152" cy="108" r="16" fill="#d4956e"/>
+          <circle cx="188" cy="110" r="16" fill="#8a4a38"/>
+          <!-- brush -->
+          <line x1="225" y1="35" x2="190" y2="95" stroke="#8a7068" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="192" cy="98" rx="5" ry="8" fill="#c47e6a" transform="rotate(-30 192 98)"/>
+          <text x="150" y="180" text-anchor="middle" font-family="serif" font-size="10" fill="#8a7068" letter-spacing="3">MAQUILLAJE</text>
+        </svg>
+        <div class="gallery-overlay">Maquillaje</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ VALORES ════════════════════════════════ -->
+<section id="valores" style="padding:4rem 0">
+  <div class="container text-center fade-up">
+    <p class="section-label mb-3">Lo que nos define</p>
+    <h2 class="section-title mb-4">Nuestros <em>Valores</em></h2>
+    <div class="mt-3">
+      <span class="valor-pill"><i class="bi bi-heart-fill"></i> Calidez Humana</span>
+      <span class="valor-pill"><i class="bi bi-shield-check"></i> Honestidad</span>
+      <span class="valor-pill"><i class="bi bi-stars"></i> Excelencia</span>
+      <span class="valor-pill"><i class="bi bi-people-fill"></i> Trabajo en Equipo</span>
+      <span class="valor-pill"><i class="bi bi-award-fill"></i> Profesionalismo</span>
+      <span class="valor-pill"><i class="bi bi-leaf"></i> Responsabilidad</span>
+      <span class="valor-pill"><i class="bi bi-lightning-charge-fill"></i> Innovación</span>
+      <span class="valor-pill"><i class="bi bi-gem"></i> Calidad Premium</span>
+      <span class="valor-pill"><i class="bi bi-emoji-smile"></i> Satisfacción del Cliente</span>
+      <span class="valor-pill"><i class="bi bi-house-heart"></i> Compromiso Comunitario</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ EQUIPO ════════════════════════════════ -->
+<section id="equipo">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Las manos detrás de la magia</p>
+      <h2 class="section-title">Nuestro <em>Equipo</em></h2>
+      <div class="divider-line mx-auto"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <!-- Carol - Fundadora -->
+      <div class="col-lg-3 col-md-6 fade-up">
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+              <rect width="140" height="140" fill="#f0ddd4"/>
+              <ellipse cx="70" cy="62" rx="28" ry="32" fill="#d4956e"/>
+              <path d="M42,55 Q44,30 70,28 Q96,30 98,55 Q88,40 70,38 Q52,40 42,55Z" fill="#3a1a0a"/>
+              <path d="M42,55 Q33,68 35,80" stroke="#3a1a0a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M98,55 Q107,68 105,80" stroke="#3a1a0a" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="59" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <ellipse cx="81" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <path d="M62,76 Q70,81 78,76 Q75,82 70,83 Q65,82 62,76Z" fill="#a85f4a"/>
+              <rect x="61" y="93" width="18" height="16" rx="4" fill="#d4956e"/>
+              <path d="M28,108 Q48,100 61,108 L57,140 L28,140Z" fill="#c47e6a"/>
+              <path d="M112,108 Q92,100 79,108 L83,140 L112,140Z" fill="#c47e6a"/>
+            </svg>
+          </div>
+          <h5>Carol Rodríguez</h5>
+          <small>Fundadora & Directora Artística</small>
+          <p class="text-muted small mt-2">Especialista en coloración avanzada y técnicas de corte europeo. Formada en Bogotá y Medellín con más de 12 años de experiencia.</p>
+        </div>
+      </div>
+      <!-- Estilista -->
+      <div class="col-lg-3 col-md-6 fade-up" style="transition-delay:.1s">
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+              <rect width="140" height="140" fill="#eee0d8"/>
+              <ellipse cx="70" cy="62" rx="26" ry="30" fill="#c4896e"/>
+              <path d="M44,55 Q46,33 70,31 Q94,33 96,55 Q87,42 70,40 Q53,42 44,55Z" fill="#5c2d1a"/>
+              <path d="M44,55 Q36,65 37,77" stroke="#5c2d1a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="60" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <ellipse cx="80" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <path d="M63,76 Q70,80 77,76 Q74,82 70,83 Q66,82 63,76Z" fill="#a85f4a"/>
+              <rect x="62" y="91" width="16" height="14" rx="4" fill="#c4896e"/>
+              <path d="M30,106 Q50,98 62,106 L58,140 L30,140Z" fill="#b8965a"/>
+              <path d="M110,106 Q90,98 78,106 L82,140 L110,140Z" fill="#b8965a"/>
+            </svg>
+          </div>
+          <h5>Valentina Pérez</h5>
+          <small>Estilista Senior</small>
+          <p class="text-muted small mt-2">Experta en alisados, keratinas y tratamientos capilares. Certificada en técnicas brasileñas y japonesas de alisado.</p>
+        </div>
+      </div>
+      <!-- Maquilladora -->
+      <div class="col-lg-3 col-md-6 fade-up" style="transition-delay:.2s">
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+              <rect width="140" height="140" fill="#f5ebe4"/>
+              <ellipse cx="70" cy="63" rx="27" ry="31" fill="#daa882"/>
+              <path d="M43,54 Q46,32 70,30 Q94,32 97,54 Q86,41 70,39 Q54,41 43,54Z" fill="#2c1a14"/>
+              <path d="M43,54 Q36,66 38,78" stroke="#2c1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M97,54 Q104,66 102,78" stroke="#2c1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="59" cy="61" rx="4" ry="3" fill="#2c1a14"/>
+              <ellipse cx="81" cy="61" rx="4" ry="3" fill="#2c1a14"/>
+              <path d="M62,77 Q70,82 78,77 Q75,83 70,84 Q65,83 62,77Z" fill="#c47e6a"/>
+              <rect x="62" y="93" width="16" height="14" rx="4" fill="#daa882"/>
+              <path d="M30,107 Q50,99 62,107 L58,140 L30,140Z" fill="#e8c4b2"/>
+              <path d="M110,107 Q90,99 78,107 L82,140 L110,140Z" fill="#e8c4b2"/>
+            </svg>
+          </div>
+          <h5>Daniela Torres</h5>
+          <small>Maquilladora Profesional</small>
+          <p class="text-muted small mt-2">Artista del maquillaje nupcial y social. Especializada en maquillaje HD, airbrush y caracterización teatral.</p>
+        </div>
+      </div>
+      <!-- Nail Artist -->
+      <div class="col-lg-3 col-md-6 fade-up" style="transition-delay:.3s">
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+              <rect width="140" height="140" fill="#f0e8e0"/>
+              <ellipse cx="70" cy="62" rx="26" ry="30" fill="#c47e6a"/>
+              <path d="M44,56 Q46,34 70,32 Q94,34 96,56 Q86,43 70,41 Q54,43 44,56Z" fill="#8a4a38"/>
+              <path d="M44,56 Q37,67 39,78" stroke="#8a4a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M96,56 Q103,67 101,78" stroke="#8a4a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <ellipse cx="60" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <ellipse cx="80" cy="60" rx="4" ry="3" fill="#2c1a14"/>
+              <path d="M63,77 Q70,82 77,77 Q74,82 70,83 Q66,82 63,77Z" fill="#8a4a38"/>
+              <rect x="62" y="91" width="16" height="14" rx="4" fill="#c47e6a"/>
+              <path d="M30,105 Q50,97 62,105 L58,140 L30,140Z" fill="#c47e6a" opacity=".8"/>
+              <path d="M110,105 Q90,97 78,105 L82,140 L110,140Z" fill="#c47e6a" opacity=".8"/>
+            </svg>
+          </div>
+          <h5>Lorena Bustamante</h5>
+          <small>Nail Artist & Esteticista</small>
+          <p class="text-muted small mt-2">Especialista en nail art, uñas acrílicas, gel y depilación. Certificada en técnicas de cuidado y estética integral.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ CONTACTO ════════════════════════════════ -->
+<section id="contacto" style="background:var(--cream)">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Estamos aquí para ti</p>
+      <h2 class="section-title">Contáctanos & <em>Reserva</em></h2>
+      <div class="divider-line mx-auto"></div>
+    </div>
+    <div class="row g-5">
+      <!-- Info -->
+      <div class="col-lg-5 fade-up">
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <h6>Dirección</h6>
+            <p>Calle Principal # 5-42, Barrio Centro<br>San Juan Nepomuceno, Bolívar, Colombia</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <h6>Teléfono / WhatsApp</h6>
+            <p>+57 315 XXX XXXX<br>+57 (5) XXX XXXX</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <h6>Correo Electrónico</h6>
+            <p>info@carolrodriguez.co<br>reservas@carolrodriguez.co</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon"><i class="bi bi-clock"></i></div>
+          <div>
+            <h6>Horarios de Atención</h6>
+            <p>Lunes a Sábado: 8:00 AM – 7:00 PM<br>Domingos y festivos: 9:00 AM – 2:00 PM</p>
+          </div>
+        </div>
+        <!-- Social -->
+        <div class="mt-4">
+          <p class="text-muted small mb-2">Síguenos en redes sociales</p>
+          <a href="#" class="social-icon" style="color:var(--rose);border-color:var(--blush)"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" style="color:var(--rose);border-color:var(--blush)"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon" style="color:var(--rose);border-color:var(--blush)"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-icon" style="color:var(--rose);border-color:var(--blush)"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="col-lg-7 fade-up" style="transition-delay:.15s">
+        <div style="background:var(--white);padding:2.5rem;border:1px solid #edddd5">
+          <h4 style="font-family:'Cormorant Garamond',serif;margin-bottom:1.5rem">Reserva tu cita</h4>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small text-muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:.7rem">Nombre completo</label>
+              <input type="text" class="form-control" placeholder="Tu nombre">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:.7rem">Teléfono / WhatsApp</label>
+              <input type="tel" class="form-control" placeholder="+57 3XX XXX XXXX">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:.7rem">Servicio deseado</label>
+              <select class="form-select">
+                <option value="">Seleccionar servicio...</option>
+                <option>Corte & Diseño</option>
+                <option>Coloración & Mechas</option>
+                <option>Alisado & Keratina</option>
+                <option>Maquillaje Profesional</option>
+                <option>Manicure & Pedicure</option>
+                <option>Tratamientos Capilares</option>
+                <option>Peinados & Recogidos</option>
+                <option>Cejas & Pestañas</option>
+                <option>Paquete Novia</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small text-muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:.7rem">Fecha preferida</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="col-12">
+              <label class="form-label small text-muted" style="letter-spacing:.1em;text-transform:uppercase;font-size:.7rem">Mensaje adicional</label>
+              <textarea class="form-control" rows="3" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn-primary-custom w-100" style="display:block;text-align:center;cursor:pointer">
+                <i class="bi bi-send me-2"></i>Enviar solicitud de cita
+              </button>
+              <p class="text-muted text-center mt-2" style="font-size:.78rem">También puedes escribirnos directamente por WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="brand mb-2">Carol<span>.</span> Rodríguez</div>
+        <p style="font-size:.85rem;line-height:1.7;max-width:280px">Salón de Belleza Carol Rodríguez & Compañía — donde tu belleza es nuestra pasión desde hace más de 12 años.</p>
+        <div class="mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.4);margin-bottom:1rem">Servicios</p>
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="#servicios">Corte & Diseño</a></li>
+          <li class="mb-1"><a href="#servicios">Coloración</a></li>
+          <li class="mb-1"><a href="#servicios">Maquillaje</a></li>
+          <li class="mb-1"><a href="#servicios">Manicure</a></li>
+          <li class="mb-1"><a href="#servicios">Alisado</a></li>
+          <li class="mb-1"><a href="#servicios">Peinados</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <p style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.4);margin-bottom:1rem">Navegación</p>
+        <ul class="list-unstyled">
+          <li class="mb-1"><a href="#nosotros">Nosotros</a></li>
+          <li class="mb-1"><a href="#mision">Misión & Visión</a></li>
+          <li class="mb-1"><a href="#galeria">Galería</a></li>
+          <li class="mb-1"><a href="#equipo">Equipo</a></li>
+          <li class="mb-1"><a href="#valores">Valores</a></li>
+          <li class="mb-1"><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <p style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,246,241,.4);margin-bottom:1rem">Ubicación</p>
+        <p style="font-size:.85rem;line-height:1.7">
+          <i class="bi bi-geo-alt me-1" style="color:var(--blush)"></i> Calle Principal #5-42, Centro<br>
+          San Juan Nepomuceno, Bolívar<br>
+          <i class="bi bi-telephone me-1 mt-2" style="color:var(--blush)"></i> +57 315 XXX XXXX<br>
+          <i class="bi bi-clock me-1" style="color:var(--blush)"></i> Lun–Sáb: 8am – 7pm
+        </p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="row">
+      <div class="col-12 text-center" style="font-size:.78rem">
+        © 2025 Salón Carol Rodríguez & Compañía · San Juan Nepomuceno, Bolívar, Colombia · Todos los derechos reservados.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  // Back to top
+  const btn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    btn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+  });
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
